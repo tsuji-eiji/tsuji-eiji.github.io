@@ -1,101 +1,360 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ツジ エイジ Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Eiji Tsuji Portfolio | Web / システムエンジニア</title>
+    <meta name="description" content="Web / システムエンジニアのポートフォリオサイト。実務で触れてきた技術と、個人開発でつくったものをまとめています。">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 </head>
 
 <body>
-  <header class="site-header">
-    <h1 class="logo">ツジ エイジ Portfolio</h1>
-  </header>
+    <!-- ========================================================================
+       ヘッダー
+       ======================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="wordmark">Eiji Tsuji Portfolio.</a>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <h2>ツジ エイジ<br><span class="accent">Portfolio Site</span></h2>
-      </div>
-    </section>
+            <div class="header-right">
+                <nav class="site-nav" aria-label="ページ内ナビゲーション">
+                    <a href="#about">自己紹介</a>
+                    <a href="#works">つくったもの</a>
+                    <a href="#skills">できること</a>
+                    <a href="#links">リンク</a>
+                </nav>
 
-    <section id="about" class="section fade-in">
-      <h2>About</h2>
-      <div class="profile">
-        <img src="image/profile.png" alt="プロフィール画像">
-        <div class="profile-details">
-          <h3>ツジ エイジ</h3>
-          <p>大阪市内在住のWebエンジニア。PHPを用いたバックエンド開発をメインに最近はNext.jsなどでも開発してます。趣味はプロレス観戦やギターなど</p>
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え"
+                    aria-pressed="false">
+                    <!-- 月アイコン（ライトモード時に表示） -->
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <!-- 太陽アイコン（ダークモード時に表示） -->
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <span id="theme-toggle-label">Dark</span>
+                </button>
+            </div>
         </div>
-    </section>
+    </header>
 
-    <section id="works" class="section fade-in">
-      <h2>Works</h2>
-      <p>職業訓練時に作成した成果物や日常生活や職場で必要になり作成したツールたち</p>
-      <div id="works-grid" class="works-grid"></div>
-    </section>
-  </main>
+    <main id="top" class="container">
+        <!-- ======================================================================
+         自己紹介（About）
+         ====================================================================== -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="section-head">
+                <p class="section-eyebrow">About</p>
+                <h2 id="about-title" class="section-title">自己紹介</h2>
+            </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2025 ツジ エイジ. All rights reserved.</p>
-  </footer>
+            <div class="card about-card">
+                <div class="about-text">
+                    <p>システム／Webエンジニアとして、PHP・Laravelを使ったWebアプリの開発や既存サイトの改修・保守に携わってきました。</p>
+                    <p>大げさな仕組みを作るより、更新しやすくて無理なく回し続けられる形を選ぶのが好きです。用途に合わせてDBを使わない静的サイトを選んだり、日々のちょっとした手間を減らすJavaScriptの小ツールを作ったりしています。個人ではNext.jsやSupabaseにも取り組んでいます。</p>
+                    <p>個人開発では、日々の小さな不便の解消や趣味のアウトプットを兼ねて、コツコツ作っては直しを繰り返しながら遊んでいます。</p>
+                </div>
+            </div>
+        </section>
+        <!-- ======================================================================
+         つくったもの（Works）
+         ====================================================================== -->
+        <section id="works" class="section" aria-labelledby="works-title">
+            <div class="section-head">
+                <p class="section-eyebrow">Works</p>
+                <h2 id="works-title" class="section-title">つくったもの</h2>
+            </div>
+            <!-- その他の制作物（3カラム） -->
+            <div id="works-grid" class="other-grid">
+                <p>読み込み中...</p>
+            </div>
+        </section>
 
-  <script>
-    // スクロールで fade-in アニメーション
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+        <!-- ======================================================================
+         できること（Skills）
+         ====================================================================== -->
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="section-head">
+                <p class="section-eyebrow">Skills</p>
+                <h2 id="skills-title" class="section-title">できること</h2>
+                <p class="section-desc">実務で継続的に使ってきた技術と、個人開発で試している技術を分けています。</p>
+            </div>
 
-    // works取得
-    fetch('works.json')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('ネットワークエラー: ' + response.status);
-        }
-        return response.json();
-      })
-      .then(data => {
-        for (const work of data) {
-          createWorkCard(work);
-        }
-      })
-      .catch(error => {
-        console.error('エラー:', error);
-      });
+            <div class="skills-grid">
+                <div class="card skill-card">
+                    <h3 class="skill-heading">
+                        <span class="dot dot-sage" aria-hidden="true"></span>
+                        実務で触れてきたもの
+                    </h3>
+                    <ul class="skill-pills">
+                        <li class="skill-pill">PHP</li>
+                        <li class="skill-pill">Laravel</li>
+                        <li class="skill-pill">HTML / CSS</li>
+                        <li class="skill-pill">JavaScript</li>
+                        <li class="skill-pill">Git</li>
+                        <li class="skill-pill">MySQL</li>
+                        <li class="skill-pill">MariaDB</li>
+                    </ul>
+                </div>
 
-    // 実績のカードを作成
-    function createWorkCard(work) {
-      const card = document.createElement("a");
-      card.className = "work-card";
-      card.href = work.url;
-      card.target = "_blank";
+                <div class="card skill-card">
+                    <h3 class="skill-heading">
+                        <span class="dot dot-warm" aria-hidden="true"></span>
+                        個人開発・学習で試しているもの
+                    </h3>
+                    <ul class="skill-pills">
+                        <li class="skill-pill">Next.js</li>
+                        <li class="skill-pill">Supabase</li>
+                        <li class="skill-pill">Vercel</li>
+                        <li class="skill-pill">GitHub Actions</li>
+                        <li class="skill-pill">GitHub Pages</li>
+                        <li class="skill-pill">Netlify</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-      const image = document.createElement("div");
-      image.className = "work-image";
+        <!-- ======================================================================
+         ブログとリンク（Writing & Links）
+         ====================================================================== -->
+        <section id="links" class="section" aria-labelledby="links-title">
+            <div class="section-head">
+                <p class="section-eyebrow">Writing &amp; Links</p>
+                <h2 id="links-title" class="section-title">ブログとリンク</h2>
+            </div>
 
-      const img = document.createElement("img");
-      img.src = "/image/works/" + work.image;
-      img.alt = work.title;
+            <div class="links-grid">
+                <!-- はてなブログURLに差し替え -->
+                <a href="https://tsuji-eiji.hatenablog.com/" class="card link-card" target="_blank" rel="noopener noreferrer">
+                    <span class="link-card-title">
+                        はてなブログ
+                        <svg class="icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                    </span>
+                    <span class="link-card-sub">技術ブログとたまに趣味のことも</span>
+                </a>
 
-      const p = document.createElement("p");
-      p.textContent = work.title;
+                <!-- GitHubプロフィールURLに差し替え -->
+                <a href="https://github.com/tsuji-eiji" class="card link-card" target="_blank" rel="noopener noreferrer">
+                    <span class="link-card-title">
+                        GitHub
+                        <svg class="icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                    </span>
+                    <span class="link-card-sub">ソースコード集</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
-      card.appendChild(img);
-      card.appendChild(p);
+    <!-- ========================================================================
+       フッター
+       ======================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-copy">&copy; 2026 Eiji Tsuji Portfolio</p>
+        </div>
+    </footer>
 
-      document.getElementById("works-grid").appendChild(card);
-    }
-  </script>
+    <!-- ========================================================================
+       テーマ切り替えスクリプト（最小限・依存なし）
+       ======================================================================== -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('theme-toggle');
+            var label = document.getElementById('theme-toggle-label');
+
+            // 初期UI同期
+            var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(current);
+
+            // 手動切り替え
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    try {
+                        localStorage.setItem('theme', next);
+                    } catch (e) {
+                        // localStorage が使えない環境でも切り替えは動作させる
+                    }
+                });
+            }
+
+            // 手動設定が未保存のときは OS 側のテーマ変更に追従
+            if (window.matchMedia) {
+                var media = window.matchMedia('(prefers-color-scheme: dark)');
+                var handleMediaChange = function (event) {
+                    try {
+                        if (localStorage.getItem('theme')) return;
+                    } catch (e) {
+                        // 読み取り不可時はそのまま追従
+                    }
+                    applyTheme(event.matches ? 'dark' : 'light');
+                };
+                if (media.addEventListener) {
+                    media.addEventListener('change', handleMediaChange);
+                } else if (media.addListener) {
+                    media.addListener(handleMediaChange);
+                }
+            }
+
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                var isDark = theme === 'dark';
+                if (btn) {
+                    btn.setAttribute('aria-pressed', String(isDark));
+                    btn.setAttribute('aria-label', isDark ? 'ライトモードに切り替え' : 'ダークモードに切り替え');
+                }
+                if (label) {
+                    label.textContent = isDark ? 'Light' : 'Dark';
+                }
+            }
+
+            // JSONファイルからWorksを作成
+            fetch('works.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Worksの読み込みに失敗しました');
+                    }
+                    return response.json();
+                })
+                .then(function (works) {
+                    const container = document.getElementById('works-grid');
+                    if (!container) return;
+                    // 既存のWorksをクリア
+                    container.innerHTML = '';
+                    works.forEach(function (work) {
+                        // 各Worksの要素を作成
+                        const imageDir = '/images/works/'; // HTMLと同じ階層に画像を置く場合は '' に変更
+                        const fallbackImage = imageDir + 'no_image.jpg';
+
+                        const article = document.createElement('article');
+                        article.className = 'card mini-card';
+
+                        // タイトル
+                        const title = document.createElement('h3');
+                        title.className = 'work-title';
+                        title.textContent = work.title || '';
+                        article.appendChild(title);
+
+                        // サムネイル画像
+                        const thumb = document.createElement('div');
+                        thumb.className = 'work-thumb';
+
+                        const img = document.createElement('img');
+                        img.src = work.image ? imageDir + work.image : fallbackImage;
+                        img.alt = (work.title || '制作物') + 'のスクリーンショット';
+                        img.loading = 'lazy';
+                        img.addEventListener('error', function () {
+                            img.src = fallbackImage;
+                        }, { once: true });
+
+                        thumb.appendChild(img);
+                        article.appendChild(thumb);
+
+                        // 説明文
+                        const desc = document.createElement('p');
+                        desc.className = 'work-desc';
+                        desc.textContent = work.description || '';
+                        article.appendChild(desc);
+
+                        // 使用技術タグ
+                        if (Array.isArray(work.tech) && work.tech.length > 0) {
+                            const tagList = document.createElement('ul');
+                            tagList.className = 'tag-list';
+                            tagList.setAttribute('aria-label', '使用技術');
+
+                            work.tech.forEach(function (techName) {
+                                const li = document.createElement('li');
+                                li.className = 'tag';
+                                li.textContent = techName;
+                                tagList.appendChild(li);
+                            });
+
+                            article.appendChild(tagList);
+                        }
+
+                        // リンク
+                        if (Array.isArray(work.link) && work.link.length > 0) {
+                            const links = document.createElement('div');
+                            links.className = 'work-links';
+
+                            work.link.forEach(function (item) {
+                                if (!item || !item.url) return;
+
+                                const a = document.createElement('a');
+                                a.href = item.url;
+                                a.className = 'pill-link';
+                                a.target = '_blank';
+                                a.rel = 'noopener noreferrer';
+                                a.textContent = item.text || 'リンク';
+                                a.insertAdjacentHTML(
+                                    'beforeend',
+                                    '<svg class="icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                                    '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />' +
+                                    '<polyline points="15 3 21 3 21 9" />' +
+                                    '<line x1="10" y1="14" x2="21" y2="3" />' +
+                                    '</svg>'
+                                );
+
+                                links.appendChild(a);
+                            });
+
+                            if (links.children.length > 0) {
+                                article.appendChild(links);
+                            }
+                        }
+
+                        container.appendChild(article);
+                    });
+                })
+                .catch(function (error) {
+                    console.error(error);
+                });
+        })();
+    </script>
 </body>
 
 </html>

@@ -1,37 +1,114 @@
 [
     {
-        "title": "架空の音楽スタジオの店舗ページ(デザインのみ)",
-        "url": "https://tsuji-eiji.github.io/cross_road_studio/",
-        "image": "cross_road_studio.png"
+        "title": "こもれび食堂",
+        "tech": ["Next.js", "Vercel", "Supabase"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://komorebi-shokudo-demo.vercel.app/"
+            },
+            {
+                "text": "管理ページ",
+                "url": "https://komorebi-shokudo-demo.vercel.app/admin/"
+            }
+        ],
+        "image": "komorebi-shokudo.png",
+        "description": "Next.jsで作成した、架空の食堂「こもれび食堂」のサイト。データはSupabaseで管理し、専用の管理ページも作成。テスト用管理アカウントも用意しています。(admin@demo.com:admin1234)"
     },
     {
-        "title": "架空の革工房の店舗ページ(デザインのみ)",
-        "url": "https://tsuji-eiji.github.io/ratstyle/",
-        "image": "ratstyle.png"
+        "title": "コバヤシさんの宿泊記録",
+        "tech": ["Next.js", "Vercel"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://kobabiji.vercel.app/"
+            }
+        ],
+        "image": "kobabiji.png",
+        "description": "Next.jsで作成した、BS朝日の番組「ケンコバのほろ酔いビジホ泊 全国版」のまとめサイト。データはJSONファイルで管理しています。"
     },
     {
-        "title": "JavaScriptで作成したクイズミリオネアのコピーアプリ(全5問)",
-        "url": "https://tsuji-eiji.github.io/Quiz_Millionaire/",
-        "image": "millionaire.png"
+        "title": "ディレイタイム計算アプリ",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/delay-time/"
+            }
+        ],
+        "image": "delaytime.png",
+        "description": "JavaScriptで作成した、ディレイタイムを計算するアプリ。"
     },
     {
-        "title": "JavaScriptで作成した元号計算アプリ",
-        "url": "https://tsuji-eiji.github.io/gengo/",
-        "image": "gengo.png"
+        "title": "画像編集ツール",
+        "tech": ["HTML", "CSS", "JavaScript", "CamanJS"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/img-edit/"
+            }
+        ],
+        "image": "img_edit.png",
+        "description": "CamanJSを使用した、ブラウザ上で画像を編集できるツール。"
     },
     {
-        "title": "JavaScriptで作成したCSVファイル作成アプリ",
-        "url": "https://tsuji-eiji.github.io/makecsv/",
-        "image": "csvmaker.jpg"
+        "title": "CSVファイル作成アプリ",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/makecsv/"
+            }
+        ],
+        "image": "csvmaker.jpg",
+        "description": "実務で必要となりJavaScriptで作成した、CSVファイルを作成するアプリ。"
     },
     {
-        "title": "CamanJSを使用した画像編集ツール",
-        "url": "https://tsuji-eiji.github.io/img-edit/",
-        "image": "img_edit.png"
+        "title": "元号計算アプリ",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/gengo/"
+            }
+        ],
+        "image": "gengo.png",
+        "description": "JavaScriptで作成した、元号を計算するアプリ。"
     },
     {
-        "title": "JavaScriptで作成したディレイタイム計算アプリ",
-        "url": "https://tsuji-eiji.github.io/delay-time/",
-        "image": "no_image.jpg"
+        "title": "クイズミリオネアのコピーアプリ(全5問)",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/Quiz_Millionaire/"
+            }
+        ],
+        "image": "millionaire.png",
+        "description": "職業訓練のJavaScriptの課題として作成した、全5問のクイズミリオネアのコピーアプリ。"
+    },
+    {
+        "title": "架空の革工房の店舗ページ",
+        "tech": ["HTML", "CSS"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/ratstyle/"
+            }
+        ],
+        "image": "ratstyle.png",
+        "description": "職業訓練のHTML/CSSの課題として作成した、架空の革工房の店舗ページ。デザインのみでシステムは実装していません。"
+    },
+    {
+        "title": "架空の音楽スタジオの店舗ページ",
+        "tech": ["HTML", "CSS"],
+        "link": [
+            {
+                "text": "リンク",
+                "url": "https://tsuji-eiji.github.io/cross_road_studio/"
+            }
+        ],
+        "image": "cross_road_studio.png",
+        "description": "職業訓練のHTML/CSSの課題として作成した、架空の音楽スタジオの店舗ページ。デザインのみでシステムは実装していません。"
     }
 ]
